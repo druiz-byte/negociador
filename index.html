@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NegoLab · Simulador de negociación</title>
-<meta name="description" content="NegoLab: simulador de negociación para programas de formación de directivos. Prepárate, negocia con una contraparte simulada y recibe feedback por competencias.">
-<meta property="og:title" content="NegoLab · Simulador de negociación">
-<meta property="og:description" content="Negocia con una contraparte simulada por IA y recibe feedback por competencias. Acceso con el código de tu grupo.">
+<title>NegoLab · ¿En qué quieres ser mejor hoy que ayer?</title>
+<meta name="description" content="NegoLab: entrenamiento para directivos con inteligencia artificial. Practica una negociación o conversa con un experto. Acceso con código personal.">
+<meta property="og:title" content="NegoLab · ¿En qué quieres ser mejor hoy que ayer?">
+<meta property="og:description" content="Practica una negociación o conversa con un experto, con inteligencia artificial. Acceso con código personal.">
 <meta name="theme-color" content="#2b3a55">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/estilos.css">
@@ -35,31 +35,35 @@
     <!-- Cierra la sesión del grupo y vuelve a la portada del código.
          Fuera del menú para que en móvil se vea siempre, junto al logo. -->
     <button type="button" class="boton-salir solo-con-acceso" data-salir-grupo title="Salir y volver a la portada">Log Out</button>
+    <div class="solo-sin-acceso">
+      <div class="idioma" role="group" aria-label="Idioma / Language">
+        <button type="button" data-idioma="es" lang="es" aria-label="Castellano" aria-pressed="true">ES</button>
+        <button type="button" data-idioma="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <main>
 
 <!-- ══════════ ACCESO (portada neutra) ══════════
-     Sin código de grupo no se ve ningún caso. El código decide la empresa:
-     su logo, sus colores, sus textos y sus casos (ver empresas.js en el servidor). -->
+     Sin código no se ve ningún programa. El código decide la empresa o el
+     experto: su imagen, sus textos y sus casos (ver empresas.js en el servidor).
+     Portada bilingüe: cada texto lleva sus dos versiones (.t-es y .t-en) y el
+     CSS enseña la del idioma de la página (<html lang>). Lo cambia portada.js. -->
 <section id="vista-acceso" class="vista activa">
   <div class="contenedor">
     <div class="acceso">
-      <h1>Entrena tu negociación<br><span class="destacado">con un interlocutor que no te lo pone fácil</span>
-        o conviértete en un master de la innovación.</h1>
-      <p class="entrada">Introduce el código de grupo que te ha dado tu profesor para entrar en tu programa.</p>
-      <form class="bloque acceso-form" id="form-acceso" autocomplete="off">
-        <div class="campo">
-          <label for="acceso-codigo">Código de grupo<span class="pista">Por ejemplo NEG-4K7PQX</span></label>
-          <input type="text" id="acceso-codigo" maxlength="24" required autocapitalize="characters" spellcheck="false">
+      <h1><span class="t-es">¿En qué quieres ser <span class="destacado">mejor hoy que ayer</span>?</span><span class="t-en">What do you want to be better at <span class="destacado">today than yesterday</span>?</span></h1>
+      <p class="entrada" id="acceso-instruccion"><span class="t-es">Introduce el código personal que has recibido</span><span class="t-en">Enter the personal code you have received</span></p>
+      <form class="acceso-form" id="form-acceso" autocomplete="off">
+        <div class="acceso-fila">
+          <input type="text" id="acceso-codigo" maxlength="24" required autocapitalize="characters" spellcheck="false" aria-labelledby="acceso-instruccion">
+          <button class="boton" type="submit" id="btn-acceso"><span class="t-es">Entrar</span><span class="t-en">Enter</span></button>
         </div>
-        <div class="barra-accion">
-          <button class="boton" type="submit" id="btn-acceso">Entrar</button>
-          <span class="nota" id="nota-acceso"></span>
-        </div>
+        <p class="nota" id="nota-acceso" role="status"></p>
       </form>
-      <p class="pie-acceso">¿No tienes código? Pídeselo a la persona que organiza tu formación.</p>
+      <p class="pie-acceso"><span class="t-es">¿No tienes código? Pídeselo a la persona que organiza tu formación.</span><span class="t-en">No code yet? Ask the person who organizes your program.</span></p>
     </div>
   </div>
 </section>
@@ -101,11 +105,8 @@
     </div>
     <div class="bloque solo-experto">
       <h3>Sobre este experto</h3>
-      <p class="ayuda" style="margin-bottom:0">
-        Es un avatar de inteligencia artificial que responde con el marco de <em>Built to Innovate</em>
-        (Ben M. Bensaou, McGraw Hill). No hay caso, ni nota, ni ranking: es un espacio para tus preguntas.
-        Como cualquier IA, puede equivocarse; contrasta lo importante con el libro.
-      </p>
+      <!-- El texto depende del experto: viene de empresas.js (sobreExperto). -->
+      <div class="ayuda" style="margin-bottom:0" data-texto="sobreExperto"></div>
     </div>
 
     <!-- ── Empresa de negociación ── -->
@@ -147,9 +148,7 @@
 <section id="vista-casos" class="vista">
   <div class="contenedor">
     <h2><span class="solo-negociacion">El caso</span><span class="solo-experto">El experto</span></h2>
-    <p class="ayuda solo-experto" style="color:var(--tenue);max-width:62ch">
-      Una conversación abierta: pregunta lo que quieras sobre innovar en tu organización.
-    </p>
+    <div class="ayuda solo-experto" style="color:var(--tenue);max-width:62ch;margin:1em 0" data-texto="introExperto"></div>
     <p class="ayuda solo-negociacion" style="color:var(--tenue);max-width:62ch">
       Todos los participantes juegan el mismo papel, contra el mismo interlocutor y al mismo nivel.
       Tú ves solo tu información; el cliente tiene sus propios objetivos y límites confidenciales.
@@ -264,7 +263,7 @@
   <div class="contenedor">
     <div class="sala">
       <aside class="panel-lateral">
-        <div class="bloque">
+        <div class="bloque" id="sala-mesa">
           <h3 id="sala-titulo-mesa">La mesa</h3>
           <div class="dato"><span>Caso</span><span id="sala-caso">—</span></div>
           <div class="dato"><span>Tú</span><span id="sala-yo">—</span></div>
@@ -554,7 +553,7 @@
 </section>
 
 <!-- ══════════ PROFESOR ══════════ -->
-<section id="vista-profesor" class="vista">
+<section id="vista-profesor" lang="es" class="vista">
   <div class="contenedor">
     <h2>Panel del profesor</h2>
     <div class="aviso info oculto" id="prof-no-disponible">La competición no está disponible en este servidor.</div>
@@ -617,7 +616,7 @@
 </section>
 
 <!-- ══════════ AVISO LEGAL ══════════ -->
-<section id="vista-aviso-legal" class="vista">
+<section id="vista-aviso-legal" lang="es" class="vista">
   <div class="contenedor legal prosa">
     <h2>Aviso legal</h2>
     <h3>Titular del sitio</h3>
@@ -649,7 +648,7 @@
 </section>
 
 <!-- ══════════ PRIVACIDAD ══════════ -->
-<section id="vista-privacidad" class="vista">
+<section id="vista-privacidad" lang="es" class="vista">
   <div class="contenedor legal prosa">
     <h2>Política de privacidad</h2>
     <p>Última actualización: octubre de 2026.</p>
@@ -718,7 +717,7 @@
 </section>
 
 <!-- ══════════ COOKIES ══════════ -->
-<section id="vista-cookies" class="vista">
+<section id="vista-cookies" lang="es" class="vista">
   <div class="contenedor legal prosa">
     <h2>Política de cookies</h2>
     <p>Este sitio usa almacenamiento en tu navegador para funcionar y, solo si lo aceptas, cookies de
@@ -727,6 +726,7 @@
       <thead><tr><th>Nombre</th><th>Tipo</th><th>Para qué</th><th>Duración</th></tr></thead>
       <tbody>
         <tr><td>negociador-cookies-v1</td><td>Técnica (almacenamiento local)</td><td>Recordar tu elección sobre cookies</td><td>12 meses</td></tr>
+        <tr><td>negolab-idioma-v1</td><td>Técnica (almacenamiento local)</td><td>Recordar el idioma que eliges en la portada</td><td>Hasta que borres los datos del navegador</td></tr>
         <tr><td>negociador-preparacion-v1</td><td>Técnica (almacenamiento local)</td><td>Guardar tu hoja de preparación</td><td>Hasta que la borres</td></tr>
         <tr><td>negociador-acceso-v1</td><td>Técnica (almacenamiento local)</td><td>Recordar tu código de grupo para no pedírtelo cada vez</td><td>Hasta que cambies de grupo o borres los datos del navegador</td></tr>
         <tr><td>negociador-competicion-v1, negociador-mis-resultados-v1</td><td>Técnica (almacenamiento local)</td><td>Recordar tu grupo y poder descargar tus propios informes</td><td>Hasta que salgas del grupo o borres los datos del navegador</td></tr>
@@ -745,17 +745,18 @@
 <footer class="principal">
   <div class="contenedor">
     <div>
-      <div>NegoLab<span data-empresa-pie></span> — <span class="solo-negociacion">simulador de negociación</span><span class="solo-experto">conversación con un experto</span></div>
+      <div>NegoLab<span data-empresa-pie></span><span class="solo-con-acceso"> — </span><span class="solo-negociacion solo-con-acceso">simulador de negociación</span><span class="solo-experto">conversación con un experto</span></div>
       <div class="grupo-activo solo-con-acceso" id="grupo-activo"></div>
-      <div class="solo-negociacion">Los programas, cifras y personajes del caso son ficticios. La contraparte es una inteligencia artificial.</div>
+      <div class="solo-sin-acceso"><span class="t-es">Hablarás con una inteligencia artificial, que puede equivocarse.</span><span class="t-en">You will be talking to an artificial intelligence, which can make mistakes.</span></div>
+      <div class="solo-negociacion solo-con-acceso">Los programas, cifras y personajes del caso son ficticios. La contraparte es una inteligencia artificial.</div>
       <div class="solo-experto">El experto es un avatar de inteligencia artificial y puede equivocarse.</div>
     </div>
     <nav class="pie-enlaces" aria-label="Información legal">
-      <a href="#aviso-legal" data-ir="aviso-legal">Aviso legal</a>
-      <a href="#privacidad" data-ir="privacidad">Privacidad</a>
+      <a href="#aviso-legal" data-ir="aviso-legal"><span class="t-es">Aviso legal</span><span class="t-en">Legal notice</span></a>
+      <a href="#privacidad" data-ir="privacidad"><span class="t-es">Privacidad</span><span class="t-en">Privacy</span></a>
       <a href="#cookies" data-ir="cookies">Cookies</a>
-      <a href="#" data-abrir-cookies>Configurar cookies</a>
-      <a href="#profesor" data-ir="profesor">Acceso profesor</a>
+      <a href="#" data-abrir-cookies><span class="t-es">Configurar cookies</span><span class="t-en">Cookie settings</span></a>
+      <a href="#profesor" data-ir="profesor"><span class="t-es">Acceso profesor</span><span class="t-en">Instructor access</span></a>
     </nav>
   </div>
 </footer>
@@ -765,18 +766,27 @@
      igual que "Aceptar": no es un muro de cookies. -->
 <div class="puerta oculto" id="puerta" role="dialog" aria-modal="true" aria-labelledby="puerta-titulo">
   <div class="puerta-caja">
-    <h2 id="puerta-titulo">Antes de empezar</h2>
-    <p><strong>Vas a negociar con una inteligencia artificial.</strong> La contraparte, el avatar y el evaluador
-      de la competición son sistemas de IA: sus respuestas y notas se generan automáticamente y pueden
-      contener errores. Lo que escribes se envía a nuestros proveedores para generar las respuestas;
-      no escribas datos personales ni información confidencial real.</p>
-    <p><strong>Cookies.</strong> Usamos almacenamiento técnico imprescindible (por ejemplo, para guardar tu hoja de
-      preparación) y, solo si lo aceptas, cookies de Google Analytics para saber cuánto se usa la web.</p>
-    <p class="puerta-enlaces">Más información en la <a href="#privacidad" data-ir="privacidad">política de privacidad</a>,
-      la <a href="#cookies" data-ir="cookies">política de cookies</a> y el <a href="#aviso-legal" data-ir="aviso-legal">aviso legal</a>.</p>
+    <div class="solo-sin-acceso">
+      <div class="idioma" role="group" aria-label="Idioma / Language">
+        <button type="button" data-idioma="es" lang="es" aria-label="Castellano" aria-pressed="true">ES</button>
+        <button type="button" data-idioma="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <h2 id="puerta-titulo"><span class="t-es">Antes de empezar</span><span class="t-en">Before you start</span></h2>
+    <p><span class="t-es"><strong>Vas a hablar con una inteligencia artificial.</strong> La contraparte o el experto, el avatar y el
+      evaluador son sistemas de IA: sus respuestas y notas se generan automáticamente y pueden contener errores.
+      Lo que escribes se envía a nuestros proveedores para generar las respuestas; no escribas datos personales
+      ni información confidencial real.</span><span class="t-en"><strong>You are going to talk to an artificial intelligence.</strong> The counterpart or expert, the avatar and
+      the evaluator are AI systems: their answers and scores are generated automatically and may contain errors.
+      What you write is sent to our providers to generate the answers; do not enter personal data or real
+      confidential information.</span></p>
+    <p><span class="t-es"><strong>Cookies.</strong> Usamos almacenamiento técnico imprescindible (por ejemplo, para guardar tu hoja de
+      preparación) y, solo si lo aceptas, cookies de Google Analytics para saber cuánto se usa la web.</span><span class="t-en"><strong>Cookies.</strong> We use strictly necessary storage (for example, to remember your preparation sheet)
+      and, only if you accept, Google Analytics cookies to know how much the site is used.</span></p>
+    <p class="puerta-enlaces"><span class="t-es">Más información en la <a href="#privacidad" data-ir="privacidad">política de privacidad</a>, la <a href="#cookies" data-ir="cookies">política de cookies</a> y el <a href="#aviso-legal" data-ir="aviso-legal">aviso legal</a>.</span><span class="t-en">More information in the <a href="#privacidad" data-ir="privacidad">privacy policy</a>, the <a href="#cookies" data-ir="cookies">cookie policy</a> and the <a href="#aviso-legal" data-ir="aviso-legal">legal notice</a> (in Spanish).</span></p>
     <div class="puerta-botones">
-      <button class="boton" type="button" id="puerta-aceptar">Aceptar analítica y entrar</button>
-      <button class="boton" type="button" id="puerta-rechazar">Rechazar analítica y entrar</button>
+      <button class="boton" type="button" id="puerta-aceptar"><span class="t-es">Aceptar analítica y entrar</span><span class="t-en">Accept analytics and enter</span></button>
+      <button class="boton" type="button" id="puerta-rechazar"><span class="t-es">Rechazar analítica y entrar</span><span class="t-en">Reject analytics and enter</span></button>
     </div>
   </div>
 </div>
@@ -784,6 +794,7 @@
 <script src="assets/config.js"></script>
 <script src="assets/cookies.js"></script>
 <script src="assets/modal.js"></script>
+<script src="assets/portada.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
