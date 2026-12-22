@@ -239,6 +239,8 @@ table.editable input { padding: 7px 9px; font-size: .88rem; }
 #sala-recordatorio th, #sala-recordatorio td { padding: 5px 6px; }
 #sala-recordatorio p { margin: .5em 0; }
 .panel-lateral .bloque { padding: 18px; margin-bottom: 12px; }
+/* Fernando Díez Ruiz: sin la caja «La conversación» (data-empresa lo pone portada.js). */
+body[data-empresa="liderazgo"] #sala-mesa { display: none; }
 .panel-lateral h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); }
 .dato { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; padding: 5px 0; border-bottom: 1px solid var(--borde); }
 .dato:last-child { border-bottom: 0; }
@@ -445,19 +447,32 @@ table.ranking .acciones button { font-size: .76rem; padding: 4px 9px; }
 
 /* ─── Acceso por código de grupo (portada neutra) ─── */
 
-.acceso { max-width: 640px; margin: 0 auto; padding: 72px 0 40px; text-align: center; }
-.acceso h1 { color: var(--acento); }
+.acceso { max-width: 820px; margin: 0 auto; padding: 88px 0 56px; text-align: center; }
+.acceso h1 { color: var(--acento); font-size: clamp(2.1rem, 6vw, 3.7rem); line-height: 1.1; text-wrap: balance; margin-bottom: 28px; }
 .acceso h1 .destacado { color: var(--azul); }
-.acceso .entrada { color: var(--tenue); font-size: 1.08rem; max-width: 52ch; margin: 0 auto 28px; }
-.acceso-form { text-align: left; max-width: 440px; margin: 0 auto; }
-.acceso-form input { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; text-align: center; }
-.acceso-form .barra-accion { justify-content: center; }
-.acceso-form .nota { display: block; width: 100%; text-align: center; min-height: 1.4em; }
-.acceso .pie-acceso { margin-top: 28px; color: var(--tenue); font-size: .88rem; }
+.acceso .entrada { color: var(--tenue); font-size: 1.15rem; margin: 0 auto 20px; }
+.acceso-form { max-width: 460px; margin: 0 auto; }
+.acceso-fila { display: flex; gap: 10px; }
+.acceso-fila input { background: #fff; border: 1.5px solid #7d8ba3; flex: 1; min-width: 0; font-size: 1.25rem; letter-spacing: .1em; text-transform: uppercase; text-align: center; }
+.acceso-form .nota { margin: 14px 0 0; text-align: center; min-height: 3em; }
+.acceso .pie-acceso { margin-top: 12px; color: var(--tenue); font-size: .88rem; }
 
 body.sin-acceso nav.principal,
 body.sin-acceso .marca .separador,
 body.sin-acceso .solo-con-acceso { display: none !important; }
+body:not(.sin-acceso) .solo-sin-acceso { display: none !important; }
+
+/* Textos en dos idiomas (portada, pie y aviso de cookies): se ve el del
+   idioma de la página, <html lang>. Ver portada.js. */
+html:not([lang="en"]) .t-en,
+html[lang="en"] .t-es { display: none !important; }
+
+/* Selector de idioma de la portada */
+.idioma { display: inline-flex; border: 1px solid var(--borde); border-radius: 8px; overflow: hidden; }
+.idioma button { border: 0; background: none; color: var(--tenue); font: inherit; font-size: .88rem; font-weight: 600; min-width: 44px; min-height: 40px; cursor: pointer; }
+.idioma button[aria-pressed="true"] { background: var(--acento); color: #fff; }
+.idioma button:focus-visible { outline: 2px solid var(--azul); outline-offset: -3px; }
+.puerta-caja .solo-sin-acceso { float: right; margin: 0 0 8px 12px; }
 
 .marca .logo-texto { font-weight: 700; color: var(--acento); font-size: 1.02rem; white-space: nowrap; letter-spacing: -.01em; }
 
